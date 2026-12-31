@@ -8,6 +8,7 @@
     --aqua: #74c4bc;
     --sand: #ecdcc0;
     --red: #d8391f;
+    --gut: clamp(16px, 3.6vw, 64px);
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -32,7 +33,7 @@ a { color: var(--blue); text-underline-offset: 3px; }
 /* Header */
 .top {
     display: flex; align-items: center; justify-content: space-between; gap: 24px;
-    padding: 0 max(5vw, 16px); background: #fff;
+    padding: 0 var(--gut); background: #fff;
 }
 .brand { font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .top nav { display: flex; overflow-x: auto; scrollbar-width: none; }
@@ -52,13 +53,13 @@ a { color: var(--blue); text-underline-offset: 3px; }
     background: linear-gradient(90deg, rgba(255,255,255,.93) 0%, rgba(255,255,255,.82) 30%, rgba(255,255,255,0) 58%);
 }
 .hero > div {
-    position: relative; width: 100%; padding: 36px max(5vw, 16px);
+    position: relative; width: 100%; padding: 36px var(--gut);
     display: flex; align-items: center; justify-content: space-between; gap: 40px;
 }
 .hero h1 { font-size: clamp(38px, 5vw, 64px); font-weight: 700; letter-spacing: -.02em; }
 .role { font-size: 20px; margin-top: 12px; }
 .portrait {
-    width: clamp(140px, 14vw, 190px); height: auto; aspect-ratio: 1; flex: none; margin-right: 4vw;
+    width: clamp(140px, 14vw, 190px); height: auto; aspect-ratio: 1; flex: none;
     border-radius: 50%; border: 6px solid #fff; object-fit: cover;
 }
 
@@ -72,13 +73,13 @@ a { color: var(--blue); text-underline-offset: 3px; }
 .icons svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
 
 /* Two-column body: shoreline on the side, sections sliding past it */
-.body { display: grid; grid-template-columns: minmax(300px, 32vw) minmax(0, 1fr); }
+.body { display: grid; grid-template-columns: clamp(270px, 25vw, 420px) minmax(0, 1fr); }
 .shore { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; background: var(--deep); }
 .shore img {
     position: absolute; inset: 0 0 auto 0; width: 100%; max-width: none; height: 135%;
     object-fit: cover; object-position: 35% 50%; will-change: transform;
 }
-.shore nav { position: absolute; left: max(2.4vw, 20px); top: clamp(48px, 7vw, 96px); }
+.shore nav { position: absolute; left: var(--gut); top: clamp(32px, 4vw, 60px); }
 .shore nav a {
     display: flex; align-items: center; min-height: 48px; color: #fff; text-decoration: none;
     font-size: 19px; font-weight: 500; text-shadow: 0 1px 6px rgba(3,34,51,.75);
@@ -88,14 +89,14 @@ a { color: var(--blue); text-underline-offset: 3px; }
 .shore nav a.on { font-weight: 700; }
 .shore nav a.on::before { width: 26px; margin-right: 12px; }
 
-section { padding: clamp(48px, 7vw, 104px) max(5vw, 16px) clamp(48px, 7vw, 104px) clamp(20px, 5vw, 88px); }
-section > * { max-width: 860px; }
+section { padding: clamp(40px, 4.4vw, 72px) var(--gut); }
+section > * { max-width: 1400px; }
 section h2 { font-size: clamp(32px, 3.4vw, 46px); font-weight: 700; letter-spacing: -.015em; margin-bottom: 22px; }
 section p { max-width: 66ch; }
 section p + p { margin-top: 16px; }
 
 /* About */
-.paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 48px; }
+.paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 40px; }
 .paths h3 { font-size: 22px; margin-bottom: 20px; }
 .paths li { position: relative; padding: 0 0 26px 28px; }
 .paths li::before {
@@ -157,6 +158,31 @@ figcaption a { color: #fff; }
 .go { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 600; margin-right: 24px; }
 .go svg { width: 22px; height: 22px; fill: currentColor; }
 
+/* Interactive map of the whole coast */
+.coast { margin: 32px 0; }
+.coast h4 { font-size: 18px; margin-bottom: 12px; }
+.areas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.areas button { min-height: 44px; padding: 0 16px; border: 1px solid var(--blue); border-radius: 8px; background: #fff; color: var(--blue); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.areas button:hover { background: #e6eff6; }
+.areas button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+#cat-map { height: clamp(380px, 68vh, 680px); background: #0a1a33; font: inherit; isolation: isolate; }
+#cat-base { display: none; }
+#cat-map .bars { position: absolute; pointer-events: none; }
+#cat-map.over { cursor: pointer; }
+#cat-map .leaflet-control-attribution { font-size: 13px; }
+#cat-map .leaflet-tooltip { background: var(--ink); color: #fff; border: 0; box-shadow: none; font-size: 14px; padding: 6px 10px; }
+#cat-map .leaflet-tooltip::before { display: none; }
+#cat-map .place { color: #fff; font-size: 15px; font-weight: 700; white-space: nowrap; text-shadow: 0 0 3px #041e2d, 0 0 6px #041e2d; pointer-events: none; }
+#cat-map .place span { position: absolute; right: 0; top: -11px; }
+#cat-map .place.sea span { right: auto; left: 0; }
+.coast .controls button { background: var(--blue); color: #fff; }
+.coast .controls button:hover { background: var(--deep); }
+.coast .controls input { accent-color: var(--blue); }
+.coast .controls :focus-visible { outline-color: var(--red); }
+.coast figcaption { color: var(--soft); }
+.touch { display: none; }
+@media (pointer: coarse) { .touch { display: inline; } }
+
 /* Field campaigns */
 #campaigns { background: var(--aqua); }
 .field { display: grid; grid-template-columns: minmax(0, 1.21fr) minmax(0, 1fr); gap: 24px; margin-top: 32px; align-items: start; }
@@ -177,7 +203,7 @@ figcaption a { color: #fff; }
 .pubs p { font-size: 16px; line-height: 1.5; margin-top: 6px; color: #43494a; }
 .pubs p b { color: var(--ink); white-space: nowrap; }
 .pubs p + p { margin-top: 2px; }
-.pubs img { margin-top: 18px; }
+.pubs img { margin-top: 18px; width: 100%; max-width: 720px; }
 .pubs small { font-size: 14px; color: #5d5a50; }
 
 /* Teaching */
@@ -189,7 +215,21 @@ figcaption a { color: #fff; }
 
 #contact .icons a { min-height: 60px; font-size: 18px; padding: 0 24px 0 18px; }
 #contact .icons svg { width: 28px; height: 28px; }
-footer { padding: 24px max(5vw, 16px) 32px clamp(20px, 5vw, 88px); color: var(--soft); font-size: 15px; border-top: 1px solid var(--line); }
+footer { padding: 24px var(--gut) 32px var(--gut); color: var(--soft); font-size: 15px; border-top: 1px solid var(--line); }
+
+/* Wide screens: use the full width instead of one narrow column */
+@media (min-width: 1200px) {
+    .intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+    .intro p + p { margin-top: 0; }
+    #research { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 1.5fr); gap: 48px; align-items: start; }
+    #research .map { margin-top: 0; width: 100%; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .pair .chart { margin-top: 8px; }
+    .fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; margin-top: 32px; align-items: start; }
+    .fields .field { margin-top: 0; }
+    .fields .field.even { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1600px) { body { font-size: 18px; } }
 
 /* The top menu only shows on small screens, where the side menu is hidden */
 @media (min-width: 861px) { .top { display: none; } }
@@ -202,13 +242,13 @@ footer { padding: 24px max(5vw, 16px) 32px clamp(20px, 5vw, 88px); color: var(--
     .shore { position: relative; height: 170px; }
     .shore nav { display: none; }
     .shore img { height: 420px; }
-    section { padding-left: max(5vw, 16px); padding-right: max(5vw, 16px); }
-    footer { padding-left: max(5vw, 16px); }
+    section { padding-left: var(--gut); padding-right: var(--gut); }
+    footer { padding-left: var(--gut); }
 }
 @media (max-width: 600px) {
     .hero { background-position: 62% 40%; }
     .hero::before { background: linear-gradient(180deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.94) 52%); }
-    .hero > div { flex-direction: column-reverse; align-items: flex-start; gap: 28px; padding: 32px max(5vw, 16px); }
+    .hero > div { flex-direction: column-reverse; align-items: flex-start; gap: 28px; padding: 32px var(--gut); }
     .portrait { align-self: flex-end; margin-right: 0; }
     .hero .icons { gap: 6px; }
     .hero .icons a { padding: 0 10px 0 9px; gap: 6px; font-size: 15px; }
